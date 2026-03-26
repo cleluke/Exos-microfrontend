@@ -7,8 +7,18 @@ function Navbar() {
   const [cartCount, setCartCount] = useState(0);
 
   useEffect(() => {
-    // TODO: ecouter les evenements du Lobby et du Cart pour mettre a jour les badges
-    // Penser au cleanup
+    const unsubscribeGame = eventBus.on('game:joined', () => {
+      setNotifications(prev => prev + 1);
+    });
+
+    const unsubscribeCart = eventBus.on('cart:updated', (data) => {
+      setCartCount(data.count);
+    });
+
+    return () => {
+      unsubscribeGame();
+      unsubscribeCart();
+    };
   }, []);
 
   return (
